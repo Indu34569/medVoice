@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>MedVoice — Medicine Clarity Bridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showTab('home')"><span class="brand-icon">✚</span> MedVoice</a>
+  <span class="prototype">FREE PROTOTYPE</span>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">THE MEDICINE CLARITY BRIDGE</span>
+    <h1>Medicine information,<br><span>in your language.</span></h1>
+    <p>Speak a medicine name. Discover its ingredients, strength and form. Understand the information with confidence.</p>
+    <div class="feature-pills"><span>🎙 Voice-first</span><span>🌏 Multilingual</span><span>✚ Match Passport</span></div>
+  </div>
+  <div class="hero-art"><div class="art-circle">✚</div><div class="art-pill">MED<br>VOICE</div><div class="art-cross">✚</div></div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="home" onclick="showTab('home')">⌂ Home</button>
+  <button class="tab" data-tab="catalogue" onclick="showTab('catalogue')">▦ Catalogue</button>
+  <button class="tab" data-tab="compare" onclick="showTab('compare')">⇄ Compare</button>
+  <button class="tab" data-tab="saved" onclick="showTab('saved')">♡ Saved</button>
+  <button class="tab" data-tab="trust" onclick="showTab('trust')">◈ TrustCheck</button>
+  <button class="tab" data-tab="about" onclick="showTab('about')">ⓘ About</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+  <div class="section-heading"><span class="eyebrow">01 / SEARCH</span><h2>What are you looking for?</h2><p>Search by medicine name, active ingredient, strength or form.</p></div>
+  <div class="search-panel">
+    <div class="controls">
+      <label>Your mode<select id="mode"><option>Customer</option><option>Pharmacist</option></select></label>
+      <label>Language<select id="language"><option>English (India)</option><option>Hindi</option><option>Kannada</option><option>Tamil</option><option>Telugu</option></select></label>
+    </div>
+    <label class="search-label" for="query">Medicine name, ingredient or strength</label>
+    <div class="search-row"><input id="query" placeholder="e.g. Paracetamol 500 mg, ORS, saline..."><button id="mic" class="mic">🎙</button><button id="search" class="primary">Search ↗</button></div>
+    <p id="voiceStatus" class="muted" aria-live="polite">Voice search availability depends on your browser. You can always type.</p>
+    <div class="examples"><span>Try:</span><button class="example">Paracetamol 500 mg</button><button class="example">Cetirizine syrup</button><button class="example">ORS</button><button class="example">Normal saline</button></div>
+  </div>
+  <div class="results-head"><div><span class="eyebrow">DEMO CATALOGUE</span><h2>Explore medicines</h2></div><span id="count" class="count">20 sample entries</span></div>
+  <div id="catalogueResults" class="medicine-grid"></div>
+  <section class="passport-section">
+    <div class="section-heading"><span class="eyebrow">02 / UNDERSTAND</span><h2>Medicine Match Passport</h2><p>A clear view of the selected catalogue entry.</p></div>
+    <div id="passport" class="passport"><p class="muted">Select a medicine to view its Match Passport.</p></div>
+  </section>
+</section>
+
+<section id="catalogue" class="page">
+  <div class="section-heading"><span class="eyebrow">03 / DISCOVER</span><h2>Medicine catalogue</h2><p>Explore sample entries by dosage form.</p></div>
+  <div class="filter-row"><input id="catalogueFilter" placeholder="Filter catalogue..."><select id="formFilter"><option value="">All forms</option><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Suspension</option><option>Injection</option><option>IV infusion</option><option>Powder</option><option>Cream</option><option>Gel</option><option>Inhaler</option><option>Respule</option></select></div>
+  <div id="allCatalogue" class="medicine-grid"></div>
+</section>
+
+<section id="compare" class="page">
+  <div class="section-heading"><span class="eyebrow">04 / SIDE BY SIDE</span><h2>Compare medicines</h2><p>Compare catalogue details. A match does not mean two products are interchangeable.</p></div>
+  <div class="compare-controls"><label>Medicine A<select id="compareA"></select></label><label>Medicine B<select id="compareB"></select></label></div>
+  <div id="comparison" class="compare-table"></div>
+</section>
+
+<section id="saved" class="page">
+  <div class="section-heading"><span class="eyebrow">05 / YOUR LIST</span><h2>Saved medicines</h2><p>Your saved sample entries are stored in this browser.</p></div>
+  <div id="savedList" class="medicine-grid"></div>
+</section>
+
+<section id="trust" class="page">
+  <div class="section-heading"><span class="eyebrow">06 / PACKAGING AWARENESS</span><h2>TrustCheck</h2><p>Review details that may help you spot a look-alike or an inconsistency.</p></div>
+  <div class="trust-panel">
+    <div class="trust-icon">◈</div><h3>Check a product name</h3>
+    <p>Enter a name or brand. MedVoice can flag similar-looking catalogue names for closer inspection.</p>
+    <input id="trustName" placeholder="Enter a product or brand name">
+    <button id="trustButton" class="primary">Check name</button>
+    <div id="trustResult" class="trust-result">Your result will appear here.</div>
+    <hr>
+    <h3>Upload a package photo</h3>
+    <p>Select a photo to preview the packaging. This local prototype does not authenticate images.</p>
+    <input id="packagePhoto" type="file" accept="image/*">
+    <img id="photoPreview" alt="Package photo preview" class="photo-preview hidden">
+    <button id="reviewPhotoButton" class="primary hidden" type="button">Review Uploaded Photo ↗</button>
+    <div class="review-checklist">
+      <h3>Packaging review checklist</h3>
+      <p>Tick each detail after checking the physical pack.</p>
+      <div class="check-grid">
+        <label><input type="checkbox" class="pack-check"> Product name and strength</label>
+        <label><input type="checkbox" class="pack-check"> Manufacturer details</label>
+        <label><input type="checkbox" class="pack-check"> Batch or lot number</label>
+        <label><input type="checkbox" class="pack-check"> Expiry date</label>
+        <label><input type="checkbox" class="pack-check"> Seal and packaging condition</label>
+        <label><input type="checkbox" class="pack-check"> QR or barcode reviewed</label>
+      </div>
+      <p id="checklistStatus" class="checklist-status" aria-live="polite">0 of 6 details reviewed.</p>
+      <p class="small-note">This checklist helps organise a manual review. It cannot confirm authenticity.</p>
+    </div>
+
+    <p class="small-note">Always check manufacturer, batch number, expiry date, seal, QR/barcode and official product information. A copied QR code or convincing package image can still be misleading.</p>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="section-heading"><span class="eyebrow">ABOUT THE PROJECT</span><h2>Medicine clarity for everyone.</h2><p>MedVoice is a voice-first medicine discovery and information prototype designed for Indian users.</p></div>
+  <div class="about-grid">
+    <article class="info-card"><span>🎙</span><h3>Voice-first discovery</h3><p>Speak or type a medicine name, ingredient or strength.</p></article>
+    <article class="info-card"><span>🌏</span><h3>Language access</h3><p>Designed with English, Hindi, Kannada, Tamil and Telugu language options.</p></article>
+    <article class="info-card"><span>✚</span><h3>Match Passport</h3><p>Understand the catalogue match by ingredient, strength, form and route.</p></article>
+    <article class="info-card"><span>◈</span><h3>Packaging awareness</h3><p>Review product details and potential name similarities without claiming authenticity.</p></article>
+  </div>
+  <div class="disclaimer"><strong>Important health information</strong><p>MedVoice is an educational prototype using sample catalogue data and illustrative prices. It does not diagnose, prescribe, recommend dosage or verify medicine authenticity. It is not a substitute for official product information or professional advice. Always consult a qualified pharmacist or healthcare professional.</p></div>
+</section>
+</main>
+
+<footer><strong>✚ MedVoice</strong><span>Speak the medicine. Understand the information.</span><small>Prototype · Sample data · No live pharmacy stock connected</small></footer>
+<script src="app.js"></script>
+</body>
+</html>
